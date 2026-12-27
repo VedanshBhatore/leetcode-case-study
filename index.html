@@ -36,7 +36,7 @@ figure{margin:24px -90px}figure img{display:block;width:100%;height:auto;border:
 </head>
 <body><main class="p">
 <h1>LeetCode's daily users fell 25% in six months. Why?</h1>
-<p>I solved this product problem the way I'd solve a coding one: read the input, try things, get some wrong. I've left the wrong ones in.</p>
+<p>I tried to solve this like a coding problem. First look at the input, then try different answers. Some of them were wrong, and I've kept those here too.</p>
 <p>Vedansh Bhatore, December 2026</p>
 <p><a class="go" href="./prototype/">Run the prototype</a><a href="./LeetCode-PM-case-study.pptx" download>or get the slides</a></p>
 
@@ -50,7 +50,7 @@ figure{margin:24px -90px}figure img{display:block;width:100%;height:auto;border:
 
 <h2>Attempts</h2>
 <h3>1. Placement season ended <span class="v no">Wrong</span></h3>
-<p>Users grew in the same months last year. It also doesn't make sense from inside a college. When one batch finishes placements the next one is already starting, and people who got an internship still practise for the full-time offer.</p>
+<p>Users grew in the same months last year. And even if placement season ends, the next batch is already studying on LeetCode. People who got an internship also keep doing DSA to get a full-time offer.</p>
 <h3>2. LeetCode changed something <span class="v no">Wrong</span></h3>
 <p>In this scenario, nothing changed for free users. Same limits, same free problems.</p>
 <h3>3. Everyone uses free company-wise lists on GitHub <span class="v no">Wrong</span></h3>
@@ -58,32 +58,32 @@ figure{margin:24px -90px}figure img{display:block;width:100%;height:auto;border:
 <h3>4. There are fewer junior jobs <span class="v half">Partly</span></h3>
 <p>I can't rule this out. Unemployment among recent CS graduates in the US is <a href="https://vithushansylvester.com/writing/is-the-coding-interview-dead">7.0%, against 5.6% for all recent graduates</a>. I'd check it before building anything.</p>
 <h3>5. AI makes DSA feel pointless <span class="v ok">Best fit</span></h3>
-<p>It explains why beginners left and experienced people stayed. If you've already put in 300 problems, you keep going. If you've done 12 and ChatGPT can do all of them, why start?</p>
+<p>If someone feels DSA is worthless now, they won't even start. People who've already solved a lot will continue. That matches what we saw: beginners left, experienced people didn't.</p>
 
 <h2>Check against real data</h2>
 <div class="plot"><p>US Google searches for "leetcode", per month</p><div class="r"><span>Oct 2025</span><i style="width:100%">201,000</i></div><div class="r"><span>Oct 2026</span><i style="width:67%">135,000</i></div>
 <p>Technical interview reports with algorithm questions</p><div class="r"><span>Early 2025</span><i style="width:99%">30.2%</i></div><div class="r"><span>Q3 2026</span><i style="width:100%">30.5%</i></div></div>
-<p>People are losing interest, but interviews haven't changed. <mark>Beginners are quitting over something that isn't true yet.</mark></p>
+<p>So people search for it less, but interviews are asking the same thing as before. <mark>I think beginners heard that AI finished DSA, and believed it.</mark></p>
 <p class="src">Searches: <a href="https://hackernoon.com/people-now-google-their-ai-tools-what-24-months-of-us-search-data-shows">HackerNoon</a>, rounded. Interviews: Interview Query data on the same 639 companies, via <a href="https://vithushansylvester.com/writing/is-the-coding-interview-dead">V. Sylvester</a>. Interview Query sells interview prep, so I'd want a second source.</p>
 
 <h2>Solution</h2>
-<p>My first idea was an AI coach that gives hints. Then I found out <a href="https://apps.apple.com/gb/app/leetcode/id6755816119">LeetCode already has one</a>, called Ask Leet. And you can get hints from ChatGPT in the next tab anyway.</p>
-<p>What neither of them does is check whether you learned anything. So: practise a pattern with hints, then get <strong>a different question on the same pattern with the AI off</strong>. I called it Solo Check. Problems you did with hints don't count towards the pattern. The solo one does.</p>
+<p>My first idea was an AI coach that gives hints. But <a href="https://apps.apple.com/gb/app/leetcode/id6755816119">LeetCode already has one</a>, called Ask Leet. And ChatGPT gives hints for free. My answer to that was convenience, because you don't have to open another tab and explain the question. That's true, but it's not enough of a reason.</p>
+<p>What's missing is checking if you learned it. So if you took hints on a question, you then get <strong>a different question with the same pattern, with the AI off</strong>. I called it Solo Check. You only get credit for the pattern when you solve that one yourself.</p>
 <figure><a href="./prototype/?s=solo"><img src="img/solo.jpg" width="1770" height="960" alt="Solo check screen: a new sliding window problem with the coach turned off"></a><figcaption>You practised on shop orders. The check is about library noise. It's the same pattern, so remembering the last answer won't help.</figcaption></figure>
-<p>There's a reason not to stop at hints. In <a href="https://www.edtech.tum.de/the-dissociation-of-performance-and-learning-in-ai-supported-programming-education/">a study of 275 students</a>, a tutor that only gave hints raised their exercise scores but not their understanding.</p>
+<p>Hints alone may not be enough. In <a href="https://www.edtech.tum.de/the-dissociation-of-performance-and-learning-in-ai-supported-programming-education/">a study of 275 students</a>, a tutor that only gave hints raised their exercise scores but not their understanding.</p>
 <p>At sign-up I'd also show the 30% figure from above. It costs almost nothing and answers "is this still worth it?" before the first problem.</p>
 
 <h2>Ideas I parked</h2>
-<p><strong>Show your contest rating on LinkedIn job applications.</strong> I like this one. But if recruiters ignore the rating, that means they don't care about DSA, and then my whole argument falls apart. I'd try it with a few companies before asking LinkedIn for anything.</p>
+<p><strong>Show your contest rating on LinkedIn job applications.</strong> LeetCode has a good reputation, so I think recruiters would look at it. But if they ignore it, that means they don't care about DSA, and that cuts my whole point. So I'd try it with a few companies first.</p>
 <p><strong>Supervised contests in college labs.</strong> This would make ratings hard to fake, but it needs colleges, computers and invigilators. Not a first version.</p>
 
 <h2>Test cases</h2>
 <div class="io"><div><b>main</b><span>more new users still active after 30 days (+3 points)</span></div><div><b>must_not_fail</b><span>people quit right at the solo check</span></div><div><b>must_not_fail</b><span>Premium sign-ups drop</span></div><div><b>sample</b><span>about 3,000 new users per group, if 20% normally stay</span></div></div>
-<p>If lots of people close the tab at the solo check, it feels like a punishment and I'm pushing beginners out faster. I'd make it shorter, and give one more hint to anyone who fails.</p>
+<p>The biggest risk is that people find it frustrating to solve the same pattern again. If many of them quit there, I'd make it shorter, and give one more hint to anyone who fails.</p>
 <p>With two engineers and a month: web only, 5 patterns, 25 problems LeetCode already has.</p>
 
 <h2>Where this could be wrong</h2>
-<p>If beginners pass solo checks and still leave, it was never about AI. I'd go back to attempt 4 and look at jobs. I'd also want to ask people who actually quit. Plenty of my friends say AI made it pointless, but that's my friends, not data.</p>
+<p>If beginners pass solo checks and still leave, then AI wasn't the reason. I'd go back to attempt 4 and look at jobs. I'd also want to ask people who actually quit. Many of my friends say AI made it pointless, but I can't call that data.</p>
 
 <p class="src" style="margin-top:60px">My own case study, not connected to LeetCode. The others: <a href="https://brave-case-study.vercel.app/">Brave</a> and <a href="https://close-friends-case-study.vercel.app/">Instagram Close Friends</a>.</p>
 </main></body></html>

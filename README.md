@@ -1,11 +1,7 @@
-# Why are beginners leaving LeetCode?
+# LeetCode case study
 
-A root cause PM case study by Vedansh Bhatore. The user drop is a practice scenario; the evidence is real and linked.
-
-- `index.html`: the case study
-- `prototype/`: clickable prototype of Solo Check
-- `LeetCode-PM-case-study.pptx`: the slides
+A product interview question I tried to solve like a coding problem. By Vedansh Bhatore. The 25% drop is made up, the data I checked it with is real.
 
 Live: https://leetcode-case-study.vercel.app/
 
-Static site, no build step. Not affiliated with LeetCode.
+Plain HTML, no build step. Prototype is in `prototype/`. Not connected to LeetCode.

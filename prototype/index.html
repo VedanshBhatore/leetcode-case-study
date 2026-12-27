@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solo Check: concept prototype</title>
+<style>
+:root{--ink:#12262B;--ink2:#465A60;--line:#D5DFE0;--soft:#F1F6F6;--tint:#DDF3EF;--acc:#0B7A6F;--dark:#12262B;--warn:#8A4B00;--warnbg:#FFF1DC}
+*{box-sizing:border-box}
+body{margin:0;background:#E7EEEE;color:var(--ink);font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.45}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #F0A93B;outline-offset:2px}
+.app{max-width:1180px;margin:20px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(18,38,43,.14);min-height:660px;display:flex;flex-direction:column}
+.bar{background:var(--dark);color:#fff;padding:14px 26px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.bar b{font-size:20px}
+.crumbs{display:flex;gap:18px;font-size:16px;color:#A9BEC2;flex-wrap:wrap}
+.crumbs .on{color:#6FE0D0;font-weight:700}
+main{flex:1;padding:34px 36px;display:flex;flex-direction:column}
+h1{font-size:36px;line-height:1.15;margin:0 0 10px}
+h2{font-size:25px;margin:0 0 10px}
+p{margin:0 0 12px}
+.mut{color:var(--ink2)}
+.cols{display:grid;grid-template-columns:1.12fr 1fr;gap:26px;flex:1}
+.card{background:var(--soft);border-radius:14px;padding:24px}
+.btn{min-height:48px;padding:0 24px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:700}
+.btn:hover{background:#075F56}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid #9DB2B5}
+.btn.alt:hover{border-color:var(--acc)}
+.opt{display:block;width:100%;text-align:left;min-height:50px;padding:11px 16px;margin-bottom:10px;border:1.5px solid #B4C5C7;border-radius:10px;background:#fff;color:var(--ink)}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:var(--tint);font-weight:700}
+.big{font-size:58px;font-weight:700;color:var(--acc);line-height:1}
+pre{margin:0;background:var(--dark);color:#E6F1F1;border-radius:12px;padding:20px;font:16px/1.6 Consolas,"Liberation Mono",Menlo,monospace;overflow:auto}
+.hint{background:#fff;border-radius:10px;padding:13px 16px;margin-bottom:10px}
+.hint b{color:var(--acc)}
+.off{display:inline-block;background:var(--warnbg);color:var(--warn);font-weight:700;border-radius:8px;padding:6px 13px;margin-bottom:14px}
+.msg{border-radius:10px;padding:12px 16px;margin-top:6px;background:var(--warnbg);color:var(--warn)}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.pat{border:1.5px dashed #9DB2B5;border-radius:12px;padding:18px;min-height:104px;color:var(--ink2)}
+.pat strong{display:block;font-size:19px;color:var(--ink)}
+.pat.done{border:2px solid var(--acc);background:var(--tint);color:var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
+.foot{max-width:1180px;margin:0 auto 26px;padding:0 20px;color:var(--ink2);font-size:16px}
+a{color:#075F56}
+@media(max-width:800px){.cols{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}main{padding:24px 18px}h1{font-size:29px}.app{margin:0;border-radius:0}}
+</style>
+</head>
+<body>
+<div class="app"><div class="bar"><b>Practice site</b><div class="crumbs" id="crumbs"></div></div><main id="m" aria-live="polite"></main></div>
+<div class="foot">Concept by Vedansh Bhatore, not affiliated with LeetCode. The coach's replies are scripted, there is no live AI here. <a href="../">Back to the case study</a></div>
+<script>
+const HINTS=[
+ ['Think first','Neighbouring 7-day stretches share 6 of their days. What work are you repeating?'],
+ ['Name the pattern','This is a <b>sliding window</b>: keep one running total and move it along the list.'],
+ ['Smaller case','Try [4, 1, 5, 2] with a stretch of 2. Totals go 5, 6, 7. What did you add and what did you drop each time?']
+];
+let s={v:'start',goal:'',h:0,q:0,err:''};
+const p=new URLSearchParams(location.search).get('s');
+if(p==='coach')s={...s,v:'coach',h:2};
+if(p==='solo')s={...s,v:'solo',q:1};
+if(p==='map')s={...s,v:'map'};
+const go=o=>{s={...s,err:'',...o};draw();scrollTo(0,0)};
+function pick(ok){ if(!ok){s.err='Not quite. The coach stays off here, so look at the numbers again.';draw();return} s.q===0?go({q:1}):go({v:'map'}) }
+const V={
+start:()=>`<div class="cols"><div><h1>Is DSA still worth it?</h1>
+<p class="mut">You're asked this once, when you sign up, before you see a single problem.</p>
+<div class="card" style="margin-top:20px"><div class="big">30.5%</div>
+<p style="margin-top:12px"><strong>of technical interview reports mentioned algorithm questions in Q3 2026.</strong> It was 30.2% in early 2025.</p>
+<p class="mut" style="font-size:16px;margin:0">Source: Interview Query, same 639 companies both times. They sell interview prep.</p></div></div>
+<div class="card" style="display:flex;flex-direction:column"><h2>What are you here for?</h2>
+${['My first internship','Campus placements','Learning to think in code'].map(g=>`<button class="opt ${s.goal===g?'sel':''}" aria-pressed="${s.goal===g}" onclick="go({goal:'${g}'})">${g}</button>`).join('')}
+<p class="mut">Your plan: 5 patterns, 25 problems. You finish each pattern by solving one problem with no AI.</p>
+<div class="row"><button class="btn" onclick="go({v:'coach',h:0})">Start the first pattern</button></div></div></div>`,
+coach:()=>`<div class="cols"><div><h1>Busiest week</h1>
+<p>A shop has a list of daily orders. Find the 7 days in a row with the most orders, and return that total.</p>
+<pre>def busiest_week(orders):
+    best = 0
+    # your code here
+    return best</pre></div>
+<div class="card" style="display:flex;flex-direction:column"><h2>Coach</h2><p class="mut">Gives hints, never the code.</p>
+${HINTS.slice(0,s.h).map((h,i)=>`<div class="hint"><b>${i+1}. ${h[0]}.</b> ${h[1]}</div>`).join('')}
+<div class="row">${s.h<3?`<button class="btn alt" onclick="go({h:s.h+1})">${s.h?'One more hint':"I'm stuck"}</button>`:''}<button class="btn" onclick="go({v:'solo',q:0})">I solved it</button></div></div></div>`,
+solo:()=>`<div class="cols"><div><span class="off">Coach is off</span><h1>Solo check: quietest hours</h1>
+<p>A library records noise once an hour. Find the 5 hours in a row with the lowest total noise.</p>
+<pre>def quietest(noise):
+    total = sum(noise[:5])
+    best = total
+    for i in range(5, len(noise)):
+        ${s.q===1?'total += ____':'# next step'}
+        best = min(best, total)
+    return best</pre></div>
+<div class="card"><p class="mut">Question ${s.q+1} of 2</p>
+${s.q===0?`<h2>Which pattern fits?</h2><button class="opt" onclick="pick(false)">Sort the list, then take the first 5</button><button class="opt" onclick="pick(true)">Sliding window</button><button class="opt" onclick="pick(false)">Binary search</button>`
+:`<h2>What fills the blank?</h2><button class="opt" onclick="pick(false)"><code>noise[i]</code></button><button class="opt" onclick="pick(true)"><code>noise[i] - noise[i - 5]</code></button><button class="opt" onclick="pick(false)"><code>noise[i] - noise[i - 1]</code></button>`}
+${s.err?`<div class="msg" role="alert">${s.err}</div>`:''}</div></div>`,
+map:()=>`<h1>Sliding window: solved solo</h1><p class="mut">You did this one without help, so it counts. Four patterns to go.</p>
+<div class="map">${[['Sliding window','Solved solo',1],['Two pointers','Next up'],['Hash map','5 problems'],['Binary search','5 problems'],['Tree traversal','5 problems'],['Your score','1 of 5 patterns']].map(x=>`<div class="pat ${x[2]?'done':''}"><strong>${x[0]}</strong>${x[1]}</div>`).join('')}</div>
+<div class="card"><h2>What the badge says</h2><p style="margin:0">"Solved solo" means you passed a new problem with the coach off. Problems solved with hints don't earn it.</p></div>
+<div class="row"><button class="btn" onclick="go({v:'coach',h:0})">Practise it again</button><button class="btn alt" onclick="go({v:'start',goal:''})">Start over</button></div>`};
+function draw(){const n=[['start','Goal'],['coach','Practise'],['solo','Solo check'],['map','Pattern map']];
+document.getElementById('crumbs').innerHTML=n.map(x=>`<span class="${x[0]===s.v?'on':''}">${x[1]}</span>`).join('');document.getElementById('m').innerHTML=V[s.v]()}
+draw();
+</script>
+</body>
+</html>

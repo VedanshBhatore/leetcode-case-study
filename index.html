@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why are beginners leaving LeetCode? A PM case study by Vedansh Bhatore</title>
+<meta name="description" content="A root cause case study: who left, why, and Solo Check, an idea for keeping beginners.">
+<style>
+:root{--ink:#12262B;--ink2:#465A60;--line:#D5DFE0;--soft:#F1F6F6;--tint:#DDF3EF;--acc:#0B7A6F}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:18px/1.6 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+a{color:#075F56}
+a:focus-visible{outline:3px solid #F0A93B;outline-offset:2px}
+.w{max-width:960px;margin:0 auto;padding:0 24px}
+header{background:var(--ink);color:#fff;padding:72px 0 64px}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;margin:0 0 18px;max-width:19ch}
+header p{font-size:21px;color:#D3E2E3;max-width:58ch;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;background:#6FE0D0;color:var(--ink)}
+.b.alt{background:transparent;color:#fff;border:1.5px solid #6B8389}
+section{padding:54px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.2;margin:0 0 16px}
+h3{font-size:20px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 16px}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin:22px 0}
+.c{background:var(--soft);border-radius:14px;padding:22px}.c.t{background:var(--tint)}.c p{margin:0}
+.t1{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:17px}
+th,td{text-align:left;padding:12px 14px;border:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:#fff}
+.hi td{color:#075F56;font-weight:700}
+.bar{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;margin:10px 0}
+.bar div{background:var(--acc);color:#fff;font-weight:700;border-radius:5px;padding:7px 12px}
+.num{font-size:42px;font-weight:700;color:var(--acc);line-height:1.1;margin-bottom:10px}
+.s{font-size:16px;color:var(--ink2)}
+figure{margin:0}figure img{width:100%;height:auto;display:block;border:1px solid #9DB2B5;border-radius:8px}
+figcaption{font-weight:700;margin-top:8px}
+footer{padding:30px 0 50px;color:var(--ink2);font-size:16px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Why are beginners leaving LeetCode?</h1>
+<p>A root cause case study by Vedansh Bhatore. My answer: they think AI made DSA pointless, but companies still ask it. So I'd help beginners prove what they can do with the AI off.</p>
+<div class="btns"><a class="b" href="./prototype/">Try the prototype</a><a class="b alt" href="./LeetCode-PM-case-study.pptx" download>Download the slides</a></div></div></header>
+<main>
+<section><div class="w"><h2>The question, and what's real in it</h2>
+<p>"LeetCode's daily active users fell 25% in six months. Why?" This is an interview-style question. The drop and its breakdown are <strong>made up for practice</strong>. The search figures, interview reports, product facts and studies below are real and linked.</p></div></section>
+<section><div class="w"><h2>Five questions narrowed it to free beginners</h2>
+<div class="t1"><table><thead><tr><th>What I asked</th><th>Answer (scenario)</th><th>What it told me</th></tr></thead><tbody>
+<tr><td>Is the tracking right?</td><td>Yes</td><td>The drop is real</td></tr>
+<tr><td>Is it seasonal?</td><td>No, users grew in the same months last year</td><td>Not a placement season dip</td></tr>
+<tr><td>Which devices?</td><td>Same on phone and laptop</td><td>Probably not an app bug</td></tr>
+<tr><td>Which countries?</td><td>Every country, India included</td><td>Not a local cause</td></tr>
+<tr class="hi"><td>Which users?</td><td>Mostly free users on easy problems</td><td>Beginners are leaving; paying users stay</td></tr></tbody></table></div>
+<p>That rules out two popular guesses. LeetCode changed nothing for free users in this scenario. And if free question lists on GitHub were the cause, Premium would have dropped too.</p></div></section>
+<section><div class="w"><h2>Interest is falling, but interviews still ask the questions</h2>
+<div class="g"><div class="c"><h3>US Google searches for "leetcode", per month</h3>
+<div class="bar"><span>Nov 2024</span><div style="width:100%">246,000</div></div><div class="bar"><span>Oct 2025</span><div style="width:82%">201,000</div></div><div class="bar"><span>Oct 2026</span><div style="width:55%">135,000</div></div>
+<p class="s">Down about a third from October to October. <a href="https://hackernoon.com/people-now-google-their-ai-tools-what-24-months-of-us-search-data-shows">HackerNoon</a>, rounded Google Ads figures.</p></div>
+<div class="c t"><h3>Technical interview reports that mention algorithm questions</h3><div class="num">30.2% to 30.5%</div>
+<p class="s">Early 2025 to Q3 2026, same 639 companies. Interview Query, which sells interview prep, via <a href="https://vithushansylvester.com/writing/is-the-coding-interview-dead">V. Sylvester</a>.</p></div></div>
+<p>So beginners are reacting to a belief, not to what companies do. One rival cause stays open: <strong>fewer junior jobs</strong>. I'd test that before building.</p></div></section>
+<section><div class="w"><h2>How I'd check I'm right first</h2>
+<div class="g"><div class="c"><h3>Ask 200 who left</h3><p>I'm wrong if most say it was too hard, or that they got a job.</p></div><div class="c"><h3>Compare job markets</h3><p>I'm wrong if beginners stayed where junior hiring held up.</p></div><div class="c"><h3>Show half the interview data</h3><p>I'm wrong if seeing it makes no difference to who stays.</p></div></div></div></section>
+<section><div class="w"><h2>LeetCode already has AI hints, but no proof you learned</h2>
+<p>Its AI helper, Ask Leet, <a href="https://apps.apple.com/gb/app/leetcode/id6755816119">gives hints and explanations</a>, and <a href="https://leetcode.com/discuss/post/5736503/">Quick Fix</a> can correct your code. But hints alone may not teach. In <a href="https://www.edtech.tum.de/the-dissociation-of-performance-and-learning-in-ai-supported-programming-education/">a study of 275 students</a>, a hints-only tutor raised exercise scores but not understanding.</p>
+<p>So my idea is <strong>Solo Check</strong>. You practise a pattern with hints. Then you solve a new problem on the same pattern with the AI off. Only that one counts.</p>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<figure><img src="img/start.jpg" width="1770" height="990" alt="Sign-up screen showing that 30.5% of technical interview reports mention algorithm questions"><figcaption>1. See why it still matters</figcaption></figure>
+<figure><img src="img/coach.jpg" width="1770" height="990" alt="Practice screen with a coach that gives two hints and no code"><figcaption>2. Practise with hints</figcaption></figure>
+<figure><img src="img/solo.jpg" width="1770" height="990" alt="Solo check screen with the coach switched off"><figcaption>3. Solve one alone</figcaption></figure>
+<figure><img src="img/map.jpg" width="1770" height="990" alt="Pattern map with sliding window marked as solved solo"><figcaption>4. Earn the pattern</figcaption></figure></div>
+<p><a href="./prototype/">Click through the prototype</a></p></div></section>
+<section><div class="w"><h2>What I'd build now, and what waits</h2>
+<div class="t1"><table><thead><tr><th>Idea</th><th>RICE</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Show interview data at sign-up</td><td>10.8</td><td>Now, inside Solo Check</td></tr><tr class="hi"><td>Solo Check</td><td>3.6</td><td>Now, the main bet</td></tr><tr><td>Cheaper Premium</td><td>0.9</td><td>No, paying users aren't leaving</td></tr><tr><td>Contest rating on LinkedIn applications</td><td>0.5</td><td>Later, needs LinkedIn, and makes cheating worth more</td></tr><tr><td>Supervised contests on campus</td><td>0.4</td><td>Later, makes ratings hard to fake</td></tr></tbody></table></div>
+<p class="s">Scores are my own estimates.</p>
+<p>The sign-up data scores highest because it's cheap, and it gets people to start. Solo Check gives them a reason to stay. <strong>With two engineers and one month:</strong> web only, 5 patterns, 25 existing problems.</p></div></section>
+<section><div class="w"><h2>How I'd know it worked</h2>
+<p><strong>Main metric:</strong> new free users still active after 30 days, up 3 points against users who don't get it. If 20% normally stay, that needs about 3,000 people in each group.</p>
+<p><strong>What must not get worse:</strong> Premium sign-ups and AI cost per user. I'd also watch for pasted answers in solo checks.</p>
+<p><strong>If people pass solo checks but still leave,</strong> my root cause was wrong, and I'd look at the job market next.</p></div></section>
+</main>
+<footer><div class="w">A personal case study, not affiliated with LeetCode. Targets and scores are my own guesses.</div></footer>
+</body></html>

@@ -6,4 +6,6 @@ A root cause PM case study by Vedansh Bhatore. The user drop is a practice scena
 - `prototype/`: clickable prototype of Solo Check
 - `LeetCode-PM-case-study.pptx`: the slides
 
+Live: https://leetcode-case-study.vercel.app/
+
 Static site, no build step. Not affiliated with LeetCode.
